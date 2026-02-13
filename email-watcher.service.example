@@ -1,0 +1,16 @@
+[Unit]
+Description=JMAP Email Watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=%h/.config/email-watcher.env
+ExecStart=/usr/bin/python3 /path/to/email_watcher.py --watch user@example.com
+WorkingDirectory=/path/to/email-watcher
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
